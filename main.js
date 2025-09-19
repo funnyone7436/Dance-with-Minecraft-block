@@ -1,7 +1,7 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import * as CANNON from 'https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js';
 
-let showGestureDots = true;
+let showGestureDots = false;
 
 //console.log("🔥 main.js loaded with gesture & walls");
 
@@ -303,5 +303,5 @@ function drawPoseLandmarks(landmarks) {
 document.getElementById('toggleDotsBtn').addEventListener('click', () => {
   showGestureDots = !showGestureDots;
   document.getElementById('toggleDotsBtn').textContent =
-    showGestureDots ? '🔍 Hide Gesture Dots' : '🛑 Show Gesture Dots';
+    showGestureDots ? '🛑 Show Gesture Dots' : '🔍 Hide Gesture Dots';
 });
