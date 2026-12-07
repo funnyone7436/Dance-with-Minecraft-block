@@ -2,12 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Minecraft Block Blaster</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>🧱 Dance With Minecraft Blocks</title>
   <style>
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
       overflow: hidden;
       font-family: sans-serif;
+      touch-action: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     canvas {
@@ -18,17 +24,19 @@
       position: fixed;
       top: 10px;
       left: 10px;
-      width: 640px;
-      height: 480px;
+      width: min(640px, 94vw);
+      height: min(480px, 70vw);
       z-index: 10;
+      pointer-events: none;
     }
 
     #overlay {
       position: fixed;
       top: 50%;
       left: 50%;
-      width: 640px;
-      height: 480px;
+      width: min(640px, 94vw);
+      height: auto;
+      aspect-ratio: 4 / 3;
       transform: translate(-50%, -50%);
       pointer-events: none;
       z-index: 10;
@@ -36,21 +44,30 @@
 
     #introOverlay {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      inset: 0;
       background: rgba(0, 0, 0, 0.95);
       color: white;
       z-index: 9999;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
-      padding-top: 40px;
-      padding: 20px;
+      justify-content: center;
+      padding: calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));
+      box-sizing: border-box;
+      overflow-y: auto;
       text-align: center;
       transition: opacity 0.6s ease;
+    }
+
+    #introOverlay h1 {
+      font-size: clamp(20px, 5.5vw, 32px);
+      margin: 0 0 12px 0;
+    }
+
+    #introOverlay p {
+      font-size: clamp(14px, 3.8vw, 16px);
+      line-height: 1.5;
+      max-width: 560px;
     }
 
     #introOverlay.hide {
@@ -59,19 +76,21 @@
 
     #startBtn {
       font-size: 20px;
-      padding: 10px 20px;
+      padding: 12px 24px;
+      min-height: 48px;
       margin-top: 20px;
       background: #00ffcc;
       color: black;
       border: none;
       border-radius: 8px;
       cursor: pointer;
+      font-weight: bold;
     }
 
     #githubCredit {
       position: absolute;
-      bottom: 80px;
-      right: 80px;
+      bottom: 40px;
+      right: 40px;
       z-index: 10;
       color: white;
       font-size: 14px;
@@ -82,6 +101,28 @@
     #githubCredit.hide {
       transform: translateY(-40px);
       opacity: 0;
+    }
+
+    #toggleDotsBtn {
+      position: fixed;
+      top: calc(12px + env(safe-area-inset-top));
+      right: 12px;
+      z-index: 1001;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.4);
+      background: rgba(0,0,0,0.65);
+      color: white;
+      cursor: pointer;
+    }
+
+    @media (max-width: 767px) {
+      #githubCredit {
+        position: static;
+        margin-top: 20px;
+        text-align: center;
+      }
     }
   </style>
 </head>
@@ -122,7 +163,7 @@
   </div>
 
   <!-- ✅ FIXED Button placement -->
-  <button id="toggleDotsBtn" style="position:fixed; top:20px; right:20px; z-index:1001;">
+  <button id="toggleDotsBtn">
     🔍 Hide Gesture Dots
   </button>
 
